@@ -2,7 +2,7 @@ module github.com/ShiftLeftSecurity/shiftleft-go-demo
 
 go 1.12
 
-require (
+require golang.org/x/text v0.3.7
 	github.com/gen2brain/go-unarr v0.1.1
 	github.com/go-sql-driver/mysql v1.4.1
 	github.com/gorilla/sessions v1.2.0
