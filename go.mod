@@ -9,5 +9,5 @@ require (
 	github.com/julienschmidt/httprouter v1.3.0
 	github.com/tidwall/gjson v1.9.2
 	github.com/tidwall/match v1.1.1 // indirect
-	golang.org/x/net v0.33.0 // indirect
-	golang.org/x/net v0.53.0
+	golang.org/x/net v0.55.0
+	google.golang.org/appengine v1.6.5 // indirect
