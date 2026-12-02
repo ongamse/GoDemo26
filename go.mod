@@ -1,6 +1,6 @@
 module github.com/ShiftLeftSecurity/shiftleft-go-demo
 
-go 1.12
+go 1.23
 
 require golang.org/x/crypto v0.45.0
 	github.com/gen2brain/go-unarr v0.1.1
