@@ -3,6 +3,7 @@ package config
 import (
 	"fmt"
 	"io/ioutil"
+	"os"
 	"encoding/json"
 )
 
@@ -27,6 +28,12 @@ func LoadConfig()*Config{
 	}
 	configuration := Config{}
 	err = json.Unmarshal(raw, &configuration)
+	// The DB password is not stored in config.json; supply it via the
+	// GOVWA_DB_PASSWORD environment variable. The previously committed value
+	// remains in git history and must be rotated.
+	if pw, ok := os.LookupEnv("GOVWA_DB_PASSWORD"); ok {
+		configuration.Password = pw
+	}
 	return &configuration
 }
 
