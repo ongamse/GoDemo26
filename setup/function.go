@@ -2,7 +2,9 @@ package setup
 
 import (
 	"database/sql"
+	"errors"
 	"log"
+	"os"
 
 	"github.com/ShiftLeftSecurity/shiftleft-go-demo/util/database"
 )
@@ -17,7 +19,9 @@ const (
 		PRIMARY KEY (id)
 	  ) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=latin1`
 
-	InsertUsers = `INSERT INTO Users VALUES (1,'admin','9f3b6fa4703a5ba96fda0dee48ec76fc'),(2,'user1','ff1d5c0015a535b01a5d03a373bf06f6')`
+	// Password hashes are supplied at runtime (GOVWA_ADMIN_PASSWORD_HASH,
+	// GOVWA_USER1_PASSWORD_HASH) and bound as parameters; none are stored in the repo.
+	InsertUsers = `INSERT INTO Users VALUES (1,'admin',?),(2,'user1',?)`
 
 	DropProfilesTable = `DROP TABLE IF EXISTS Profile`
 
@@ -43,6 +47,14 @@ func init() {
 	}
 }
 func createUsersTable() error {
+	adminHash, ok := os.LookupEnv("GOVWA_ADMIN_PASSWORD_HASH")
+	if !ok || adminHash == "" {
+		return errors.New("GOVWA_ADMIN_PASSWORD_HASH environment variable is not set")
+	}
+	user1Hash, ok := os.LookupEnv("GOVWA_USER1_PASSWORD_HASH")
+	if !ok || user1Hash == "" {
+		return errors.New("GOVWA_USER1_PASSWORD_HASH environment variable is not set")
+	}
 
 	_, err = DB.Exec(DropUsersTable)
 	if err != nil {
@@ -52,7 +64,7 @@ func createUsersTable() error {
 	if err != nil {
 		return err
 	}
-	_, err = DB.Exec(InsertUsers)
+	_, err = DB.Exec(InsertUsers, adminHash, user1Hash)
 	if err != nil {
 		return err
 	}
