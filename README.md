@@ -38,7 +38,7 @@ go get github.com/julienschmidt/httprouter
 
 ## GoVWA config
 
-Open the file `./confic/config.json` and update the relevant fields (probably `username` + `password`) according to your mysql installation. You will most likely also want to add a new database with `create database govwa`.
+Open the file `./confic/config.json` and update the relevant fields (probably `username` + `password`) according to your mysql installation. Set the MySQL password through the `GOVWA_DB_PASSWORD` environment variable (e.g. `export GOVWA_DB_PASSWORD=...`) instead of writing it into the file. You will most likely also want to add a new database with `create database govwa`.
 
 ## Run GoVWA
 
