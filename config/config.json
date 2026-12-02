@@ -1,6 +1,6 @@
 {
     "user": "govwa",
-    "password": "password",
+    "password": "",
     "dbname": "govwa",
     "sqlhost": "localhost",
     "sqlport": "3306",

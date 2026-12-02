@@ -1,9 +1,12 @@
 package setup
 
 import (
+	"crypto/md5"
 	"database/sql"
+	"encoding/hex"
 	"log"
 
+	"github.com/ShiftLeftSecurity/shiftleft-go-demo/util/config"
 	"github.com/ShiftLeftSecurity/shiftleft-go-demo/util/database"
 )
 
@@ -17,7 +20,9 @@ const (
 		PRIMARY KEY (id)
 	  ) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=latin1`
 
-	InsertUsers = `INSERT INTO Users VALUES (1,'admin','9f3b6fa4703a5ba96fda0dee48ec76fc'),(2,'user1','ff1d5c0015a535b01a5d03a373bf06f6')`
+	// Seed passwords are supplied at runtime via GOVWA_ADMIN_PASSWORD and
+	// GOVWA_USER1_PASSWORD and bound as parameters; nothing is committed here.
+	InsertUsers = `INSERT INTO Users VALUES (1,'admin',?),(2,'user1',?)`
 
 	DropProfilesTable = `DROP TABLE IF EXISTS Profile`
 
@@ -42,7 +47,23 @@ func init() {
 		log.Println(err.Error())
 	}
 }
+// md5Hex matches the hashing used by the login handler (user.Md5Sum).
+func md5Hex(text string) string {
+	sum := md5.Sum([]byte(text))
+	return hex.EncodeToString(sum[:])
+}
+
 func createUsersTable() error {
+
+	// Fail closed before touching the table when seed credentials are missing.
+	adminPass, err := config.RequiredEnv(config.EnvAdminPassword)
+	if err != nil {
+		return err
+	}
+	user1Pass, err := config.RequiredEnv(config.EnvUser1Password)
+	if err != nil {
+		return err
+	}
 
 	_, err = DB.Exec(DropUsersTable)
 	if err != nil {
@@ -52,7 +73,7 @@ func createUsersTable() error {
 	if err != nil {
 		return err
 	}
-	_, err = DB.Exec(InsertUsers)
+	_, err = DB.Exec(InsertUsers, md5Hex(adminPass), md5Hex(user1Pass))
 	if err != nil {
 		return err
 	}
