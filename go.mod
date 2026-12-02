@@ -10,4 +10,4 @@ require (
 	github.com/tidwall/gjson v1.9.2
 	github.com/tidwall/match v1.1.1 // indirect
 	golang.org/x/net v0.13.0
-)
+	golang.org/x/crypto v0.52.0
