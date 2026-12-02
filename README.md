@@ -46,12 +46,14 @@ Open the file `./confic/config.json` and update the relevant fields (probably `u
 
 Open `http://192.168.56.101:8082/` to access GoVWA and follow the setup instructions to create database and tables
 
-GoVWA users:
+GoVWA users (`admin` and `user1`): the setup step seeds them from password hashes supplied through environment variables, which must be exported before starting the app and running setup:
 
-|uname|password|
-|-----|--------|
-|admin|govwaadmin|
-|user1|govwauser1|
+|uname|environment variable|
+|-----|--------------------|
+|admin|`GOVWA_ADMIN_PASSWORD_HASH`|
+|user1|`GOVWA_USER1_PASSWORD_HASH`|
+
+Each value is the lowercase hex MD5 hash of the password you choose (for example `printf '%s' '<password>' | md5sum`). Setup fails if either variable is unset.
 
 # Exploits
 
@@ -99,4 +101,4 @@ Disclaimer: The code behaves somewhat weird by breaking if you change the number
 
 No real functionality. Except a green/red bar popping up depending on the response from the backend. If you use a proxy to tamper with the response you get a green bar regardless of your input.
 
-The correct OTP is a value that has the MD5 hash of `a587cd6bf1e49d2c3928d1f8b86f248b`.
+The expected OTP is configured at runtime: export `GOVWA_CSA_OTP_HASH` as the lowercase hex MD5 hash of the OTP you choose (for example `printf '%s' '<otp>' | md5sum`). If the variable is unset, every OTP is rejected.
