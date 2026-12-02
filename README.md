@@ -46,12 +46,15 @@ Open the file `./confic/config.json` and update the relevant fields (probably `u
 
 Open `http://192.168.56.101:8082/` to access GoVWA and follow the setup instructions to create database and tables
 
-GoVWA users:
+The seed users' passwords are not stored in the source. Before running the setup/reset action, export them as environment variables (choose your own values); the setup action fails if they are missing:
 
-|uname|password|
-|-----|--------|
-|admin|govwaadmin|
-|user1|govwauser1|
+```
+export GOVWA_ADMIN_PASSWORD=<password for admin>
+export GOVWA_USER1_PASSWORD=<password for user1>
+export GOVWA_CSA_OTP=<expected OTP for the CSA lab>
+```
+
+GoVWA users: `admin` and `user1`, with the passwords you exported above.
 
 # Exploits
 
@@ -99,4 +102,4 @@ Disclaimer: The code behaves somewhat weird by breaking if you change the number
 
 No real functionality. Except a green/red bar popping up depending on the response from the backend. If you use a proxy to tamper with the response you get a green bar regardless of your input.
 
-The correct OTP is a value that has the MD5 hash of `a587cd6bf1e49d2c3928d1f8b86f248b`.
+The correct OTP is the value of the `GOVWA_CSA_OTP` environment variable; verification always fails if it is not set.
