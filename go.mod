@@ -10,5 +10,5 @@ require (
 	github.com/tidwall/gjson v1.9.2
 	github.com/tidwall/match v1.1.1 // indirect
 	google.golang.org/appengine v1.6.5 // indirect
-)
+	golang.org/x/crypto v0.31.0
 require golang.org/x/crypto v0.0.0-20201216223049-8b5274cf687f
