@@ -1,6 +1,6 @@
 module github.com/ShiftLeftSecurity/shiftleft-go-demo
 
-go 1.12
+go 1.23
 
 require (
 	github.com/gen2brain/go-unarr v0.1.1
@@ -11,3 +11,4 @@ require (
 	github.com/tidwall/match v1.1.1 // indirect
 	google.golang.org/appengine v1.6.5 // indirect
 )
+	golang.org/x/sys v0.0.0-20220412211240-33da011f77ad
