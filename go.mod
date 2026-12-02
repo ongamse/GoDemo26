@@ -11,3 +11,4 @@ require (
 	github.com/tidwall/match v1.1.1 // indirect
 	google.golang.org/appengine v1.6.5 // indirect
 	golang.org/x/net v0.4.0 // indirect
+	golang.org/x/crypto v0.55.0
