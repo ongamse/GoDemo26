@@ -38,7 +38,7 @@ go get github.com/julienschmidt/httprouter
 
 ## GoVWA config
 
-Open the file `./confic/config.json` and update the relevant fields (probably `username` + `password`) according to your mysql installation. You will most likely also want to add a new database with `create database govwa`.
+Open the file `./confic/config.json` and update the relevant fields (probably `username` + `password`) according to your mysql installation. Set the MySQL password through the `GOVWA_DB_PASSWORD` environment variable (e.g. `export GOVWA_DB_PASSWORD=...`) instead of writing it into the file. You will most likely also want to add a new database with `create database govwa`.
 
 ## Run GoVWA
 
@@ -46,12 +46,14 @@ Open the file `./confic/config.json` and update the relevant fields (probably `u
 
 Open `http://192.168.56.101:8082/` to access GoVWA and follow the setup instructions to create database and tables
 
-GoVWA users:
+Before running the setup step, export the passwords for the seeded users (setup fails if they are unset):
 
-|uname|password|
-|-----|--------|
-|admin|govwaadmin|
-|user1|govwauser1|
+```
+export GOVWA_ADMIN_PASSWORD=...
+export GOVWA_USER1_PASSWORD=...
+```
+
+GoVWA users: `admin` and `user1`, with the passwords supplied above.
 
 # Exploits
 
@@ -99,4 +101,4 @@ Disclaimer: The code behaves somewhat weird by breaking if you change the number
 
 No real functionality. Except a green/red bar popping up depending on the response from the backend. If you use a proxy to tamper with the response you get a green bar regardless of your input.
 
-The correct OTP is a value that has the MD5 hash of `a587cd6bf1e49d2c3928d1f8b86f248b`.
+The correct OTP is read from the `GOVWA_CSA_OTP` environment variable (verification fails closed if it is unset).
