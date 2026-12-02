@@ -1,6 +1,6 @@
 module github.com/ShiftLeftSecurity/shiftleft-go-demo
 
-go 1.12
+go 1.21
 
 require (
 	github.com/gen2brain/go-unarr v0.1.1
@@ -10,4 +10,4 @@ require (
 	github.com/tidwall/gjson v1.9.2
 	github.com/tidwall/match v1.1.1 // indirect
 	golang.org/x/net v0.33.0 // indirect
-)
+	golang.org/x/net v0.53.0
